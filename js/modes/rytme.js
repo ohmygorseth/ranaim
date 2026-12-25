@@ -73,7 +73,6 @@ export const rytmeMode = {
   id: "rytme",
   displayName: "WASD Hero",
   comingSoon: false,
-  isNew: true, // gir "NY"-merke på modus-kortet - fjern når den ikke er ny lenger
 
   start(canvasEl, context, onComplete) {
     canvas = canvasEl;
