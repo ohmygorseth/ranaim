@@ -6,7 +6,10 @@
 // ============================================================
 
 import { GROUPS } from "./groups.js";
-import { gridshot } from "./modes/gridshot.js";
+// Gridshot er midlertidig deaktivert. Filen ligger i js/modes/.
+// Slik slår du den på igjen: fjern kommentarene her og legg gridshot
+// tilbake først i MODES-listen under.
+// import { gridshot } from "./modes/gridshot.js";
 import { wasdMode } from "./modes/wasd.js";
 import { keyboardMouseMode } from "./modes/keyboardmouse.js";
 import { isMuted, toggleMute } from "./sound.js";
@@ -40,7 +43,7 @@ import {
 // ------------------------------------------------------------
 // Denne listen styrer BÅDE modus-kortene i hub-en og hvilke moduser
 // som kan velges i highscore-panelet (via PLAYABLE_MODES under).
-const MODES = [gridshot, reflex, moveReflex, wasdMode, keyboardMouseMode, rytmeMode, unngaMode];
+const MODES = [reflex, moveReflex, wasdMode, keyboardMouseMode, rytmeMode, unngaMode];
 
 const PLAYABLE_MODES = MODES.filter((m) => !m.comingSoon);
 
