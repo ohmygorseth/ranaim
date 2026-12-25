@@ -147,15 +147,19 @@ function addCircle() {
 function moveCircles(dt) {
   circles.forEach((c) => {
     if (c.homing) {
-      // Dreier farten gradvis mot spilleren, med samme fart som før.
-      // Forhindrer at man kan stå i ett hjørne og vente.
-      const speed = Math.hypot(c.vx, c.vy);
+      // Dreier retningen gradvis mot spilleren. Farten settes tilbake til
+      // full hver gang, ellers blir vektoren kortere og sirkelen stopper opp.
+      const target = BASE_SPEED * scale;
       const dx = player.x - c.x;
       const dy = player.y - c.y;
       const d = Math.hypot(dx, dy) || 1;
       const k = Math.min(1, HOMING_STEER * dt);
-      c.vx += ((dx / d) * speed - c.vx) * k;
-      c.vy += ((dy / d) * speed - c.vy) * k;
+      c.vx += ((dx / d) * target - c.vx) * k;
+      c.vy += ((dy / d) * target - c.vy) * k;
+
+      const len = Math.hypot(c.vx, c.vy) || 1;
+      c.vx = (c.vx / len) * target;
+      c.vy = (c.vy / len) * target;
     }
     c.x += c.vx * dt;
     c.y += c.vy * dt;
