@@ -29,6 +29,8 @@ const BASE_SPEED = 510; // piksler per sekund (ved full skjermstørrelse)
 const CIRCLE_RADIUS = 34; // i piksler ved full skjermstørrelse
 const PLAYER_RADIUS = 13;
 const INVULN_S = 1.5; // beskyttelse etter et treff
+const HOMING_EVERY = 3; // hver tredje sirkel sikter mot spilleren
+const HOMING_STEER = 0.9; // hvor raskt de styrer mot spilleren (per sekund)
 const SCORE_PER_SECOND = 10;
 
 let ctx = null;
@@ -136,13 +138,25 @@ function addCircle() {
     y,
     vx: Math.cos(angle) * speed,
     vy: Math.sin(angle) * speed,
-    r
+    r,
+    homing: circles.length % HOMING_EVERY === 0
   });
   peakCircles = Math.max(peakCircles, circles.length);
 }
 
 function moveCircles(dt) {
   circles.forEach((c) => {
+    if (c.homing) {
+      // Dreier farten gradvis mot spilleren, med samme fart som før.
+      // Forhindrer at man kan stå i ett hjørne og vente.
+      const speed = Math.hypot(c.vx, c.vy);
+      const dx = player.x - c.x;
+      const dy = player.y - c.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const k = Math.min(1, HOMING_STEER * dt);
+      c.vx += ((dx / d) * speed - c.vx) * k;
+      c.vy += ((dy / d) * speed - c.vy) * k;
+    }
     c.x += c.vx * dt;
     c.y += c.vy * dt;
 
