@@ -25,7 +25,7 @@ import { playSound } from "../sound.js";
 const LIVES = 3;
 const START_CIRCLES = 20;
 const SPAWN_EVERY_S = 10; // ny sirkel for hvert så mange sekunder overlevd
-const BASE_SPEED = 170; // piksler per sekund (ved full skjermstørrelse)
+const BASE_SPEED = 510; // piksler per sekund (ved full skjermstørrelse)
 const CIRCLE_RADIUS = 34; // i piksler ved full skjermstørrelse
 const PLAYER_RADIUS = 13;
 const INVULN_S = 1.5; // beskyttelse etter et treff
