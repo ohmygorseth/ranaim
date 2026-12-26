@@ -39,7 +39,7 @@ const MAX_MULTIPLIER = 4;
 
 // Banene, i samme rekkefølge som de vises fra venstre
 const LANES = [
-  { code: "KeyA", label: "A", color: "#E8615A" },
+  { code: "KeyA", label: "A", color: "#FF6FB5" },
   { code: "KeyW", label: "W", color: "#F2C14E" },
   { code: "KeyS", label: "S", color: "#3ECF6E" },
   { code: "KeyD", label: "D", color: "#4D9BF5" },
@@ -345,7 +345,8 @@ function draw(elapsed) {
   const now = performance.now();
   lanes.forEach((lane, i) => {
     const sinceFlash = now - laneFlash[i];
-    const flashing = sinceFlash < 160;
+    const isMiss = laneFlashType[i] === "miss";
+    const flashing = sinceFlash < (isMiss ? 350 : 160);
     const h = keyHeight;
 
     // Glød under tasten så den skiller seg tydelig ut
@@ -359,7 +360,7 @@ function draw(elapsed) {
     if (flashing && laneFlashType[i] === "hit") {
       ctx.fillStyle = lane.color;
     } else if (flashing) {
-      ctx.fillStyle = "#e6493f";
+      ctx.fillStyle = "#FF1F3D";
     } else {
       ctx.fillStyle = "#1B2E66";
     }
@@ -368,9 +369,19 @@ function draw(elapsed) {
 
     ctx.beginPath();
     roundedRect(lane.x, hitLineY - h / 2, lane.w, h, 12 * scale);
-    ctx.lineWidth = 4 * scale;
+    ctx.lineWidth = (flashing && isMiss ? 7 : 4) * scale;
     ctx.strokeStyle = flashing ? "#ffffff" : lane.color;
     ctx.stroke();
+
+    // Tydelig BOM-merke over tasten, bare under bom-blinken
+    if (flashing && isMiss) {
+      ctx.fillStyle = "#FF1F3D";
+      ctx.font = `bold ${Math.round(30 * scale)}px 'Saira Condensed', sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText("BOM", lane.x + lane.w / 2, hitLineY - h / 2 - 8 * scale);
+      ctx.textBaseline = "alphabetic";
+    }
 
     // Tastenavnet, stort og i banefargen når den er i ro
     ctx.fillStyle = flashing ? "#0D1730" : lane.color;
