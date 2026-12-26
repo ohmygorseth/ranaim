@@ -23,7 +23,7 @@ import { getScale } from "../scale.js";
 import { playSound } from "../sound.js";
 
 const LIVES = 3;
-const START_CIRCLES = 20;
+const START_CIRCLES = 15;
 const SPAWN_EVERY_S = 10; // ny sirkel for hvert så mange sekunder overlevd
 const BASE_SPEED = 510; // piksler per sekund (ved full skjermstørrelse)
 const CIRCLE_RADIUS = 34; // i piksler ved full skjermstørrelse
