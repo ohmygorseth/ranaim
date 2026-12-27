@@ -24,6 +24,7 @@ import { playSound } from "../sound.js";
 
 const LIVES = 3;
 const START_CIRCLES = 15;
+const MAX_CIRCLES = 20; // det kommer ikke flere enn dette samtidig
 const SPAWN_EVERY_S = 10; // ny sirkel for hvert så mange sekunder overlevd
 const BASE_SPEED = 510; // piksler per sekund (ved full skjermstørrelse)
 const CIRCLE_RADIUS = 34; // i piksler ved full skjermstørrelse
@@ -212,7 +213,7 @@ function loop(now) {
 
   // Ny sirkel for hvert tiende sekund overlevd
   while (survived >= nextSpawnAt) {
-    addCircle();
+    if (circles.length < MAX_CIRCLES) addCircle();
     nextSpawnAt += SPAWN_EVERY_S;
   }
 
