@@ -306,41 +306,6 @@ function draw(elapsed) {
     ctx.fillRect(lane.x, 0, lane.w, boardBottom);
   });
 
-  // Noter
-  notes.forEach((note) => {
-    if (note.state !== "pending") return;
-    const lane = lanes[note.lane];
-    const y = hitLineY - (note.hitTime - elapsed) * pxPerMs;
-    if (y < -60 * scale || y > boardBottom + 20 * scale) return;
-
-    // Høy nok til at tastenavnet får plass inni
-    const h = 46 * scale;
-    ctx.beginPath();
-    roundedRect(lane.x + 3 * scale, y - h / 2, lane.w - 6 * scale, h, 9 * scale);
-    ctx.fillStyle = lane.color;
-    ctx.fill();
-    ctx.lineWidth = 2 * scale;
-    ctx.strokeStyle = "rgba(255,255,255,0.65)";
-    ctx.stroke();
-
-    // Tastenavnet inni selve noten, i mørk tekst mot banefargen
-    ctx.fillStyle = "#0D1730";
-    const noteLabelSize = lane.wide ? 20 : 26;
-    ctx.font = `bold ${Math.round(noteLabelSize * scale)}px 'Saira Condensed', sans-serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(lane.label, lane.x + lane.w / 2, y);
-    ctx.textBaseline = "alphabetic";
-  });
-
-  // Trefflinje
-  ctx.beginPath();
-  ctx.moveTo(lanes[0].x - 8 * scale, hitLineY);
-  ctx.lineTo(lanes[lanes.length - 1].x + lanes[lanes.length - 1].w + 8 * scale, hitLineY);
-  ctx.lineWidth = 3 * scale;
-  ctx.strokeStyle = "rgba(255,255,255,0.5)";
-  ctx.stroke();
-
   // Tasteknapper på trefflinjen
   const now = performance.now();
   lanes.forEach((lane, i) => {
@@ -390,6 +355,33 @@ function draw(elapsed) {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(lane.label, lane.x + lane.w / 2, hitLineY);
+    ctx.textBaseline = "alphabetic";
+  });
+
+  // Noter tegnes OVER tastene, slik at bokstaven er synlig hele veien ned
+  notes.forEach((note) => {
+    if (note.state !== "pending") return;
+    const lane = lanes[note.lane];
+    const y = hitLineY - (note.hitTime - elapsed) * pxPerMs;
+    if (y < -60 * scale || y > boardBottom + 20 * scale) return;
+
+    // Høy nok til at tastenavnet får plass inni
+    const h = 46 * scale;
+    ctx.beginPath();
+    roundedRect(lane.x + 3 * scale, y - h / 2, lane.w - 6 * scale, h, 9 * scale);
+    ctx.fillStyle = lane.color;
+    ctx.fill();
+    ctx.lineWidth = 2 * scale;
+    ctx.strokeStyle = "rgba(255,255,255,0.65)";
+    ctx.stroke();
+
+    // Tastenavnet inni selve noten, i mørk tekst mot banefargen
+    ctx.fillStyle = "#0D1730";
+    const noteLabelSize = lane.wide ? 20 : 26;
+    ctx.font = `bold ${Math.round(noteLabelSize * scale)}px 'Saira Condensed', sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(lane.label, lane.x + lane.w / 2, y);
     ctx.textBaseline = "alphabetic";
   });
 
